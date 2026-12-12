@@ -6,7 +6,7 @@ type TestDataFixtures = {
 }
 
 export const test = base.extend<TestDataFixtures>({
-	underArmourHomeData: async ({ page }, use) => {
+	underArmourHomeData: async ({}, use) => {
 		await use(UNDER_ARMOUR_HOME_PAGE)
 	},
 })

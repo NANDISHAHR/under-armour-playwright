@@ -1,4 +1,3 @@
-import { debug, error } from 'console'
 import fs from 'fs'
 import path from 'path'
 
@@ -30,7 +29,7 @@ const getFormattedTimeStamp = (): string => {
 const createFileLogger = (filename: string, level: 'info' | 'error') => {
 	const filePath = path.join(loggingDir, filename)
 
-	return (message: string, ..._args: any[]) => {
+	return (message: string) => {
 		const timestamp = getFormattedTimeStamp()
 		const logEntry = `${timestamp} [${level.toUpperCase()}]: ${message}\n`
 		fs.appendFileSync(filePath, logEntry)
@@ -41,21 +40,21 @@ const infoFileLogger = createFileLogger('test_run.log', 'info')
 const errorFileLogger = createFileLogger('test_error.log', 'error')
 
 const logger = {
-	info: (message: string, ...args: any[]) => {
+	info: (message: string, ...args: unknown[]) => {
 		console.info(`[INFO] ${getFormattedTimeStamp()}: ${message}`, ...args)
-		infoFileLogger(message, ...args)
+		infoFileLogger(message)
 	},
-	error: (message: string, ...args: any[]) => {
+	error: (message: string, ...args: unknown[]) => {
 		console.error(`[ERROR] ${getFormattedTimeStamp()}: ${message}`, ...args)
-		infoFileLogger(message, ...args)
+		errorFileLogger(message)
 	},
-	warn: (message: string, ...args: any[]) => {
+	warn: (message: string, ...args: unknown[]) => {
 		console.warn(`[WARN] ${getFormattedTimeStamp()}: ${message}`, ...args)
-		infoFileLogger(message, ...args)
+		infoFileLogger(message)
 	},
-	debug: (message: string, ...args: any[]) => {
+	debug: (message: string, ...args: unknown[]) => {
 		console.debug(`[DEBUG] ${getFormattedTimeStamp()}: ${message}`, ...args)
-		infoFileLogger(message, ...args)
+		infoFileLogger(message)
 	},
 }
 

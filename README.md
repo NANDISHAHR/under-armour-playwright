@@ -49,10 +49,10 @@ Set `NODE_ENV` to choose the storefront:
 | `test`     | `https://www.test.underarmour.in/` |
 | `prod`     | `https://www.underarmour.in/`      |
 
-If `NODE_ENV` is unset or unrecognized, tests default to production. For example:
+Set `NODE_ENV` explicitly in CI. If it is unset or unrecognized, the config selects the production URL and also attempts to load a client certificate from a local path. For example:
 
 ```bash
-NODE_ENV=test npx playwright test
+NODE_ENV=prod npx playwright test
 ```
 
 The `.env` loading code in `playwright.config.ts` is currently commented out, so set environment variables in the shell or CI environment.

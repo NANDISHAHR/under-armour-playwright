@@ -1,6 +1,4 @@
-import test, { defineConfig, devices, expect } from '@playwright/test'
-import path from 'path'
-import { title } from 'process'
+import { defineConfig, devices } from '@playwright/test'
 
 let isHeadless: boolean
 if (process.argv.includes('--headed')) {
